@@ -17,10 +17,10 @@ Metrics:
 
 ## Main modules
 
-- `src/incident_agent/ingestion/logs.py`
-- `src/incident_agent/ingestion/metrics.py`
-- `src/incident_agent/ingestion/common.py`
-- `src/incident_agent/ingestion/__init__.py` (canonical public entrypoint)
+- `src/rootlens/ingestion/logs.py`
+- `src/rootlens/ingestion/metrics.py`
+- `src/rootlens/ingestion/common.py`
+- `src/rootlens/ingestion/__init__.py` (canonical public entrypoint)
 
 ## Validation behavior
 
@@ -35,7 +35,7 @@ Invalid rows do not crash ingestion by default. They are counted and surfaced in
 
 ## Output models
 
-Defined in `src/incident_agent/schemas/events.py`:
+Defined in `src/rootlens/schemas/events.py`:
 - `LogEvent`
 - `MetricPoint`
 
@@ -48,7 +48,7 @@ Quality reporting is implemented through:
 Validate datasets:
 
 ```bash
-poetry run incident-agent validate-data \
+poetry run rootlens validate-data \
   --logs data/sample/incident/logs.csv \
   --metrics data/sample/incident/metrics.json
 ```
@@ -56,7 +56,7 @@ poetry run incident-agent validate-data \
 Persist normalized ingestion artifacts:
 
 ```bash
-poetry run incident-agent ingest-data \
+poetry run rootlens ingest-data \
   --logs data/sample/degraded/logs.jsonl \
   --metrics data/sample/degraded/metrics.csv \
   --output-dir artifacts/ingestion/degraded
@@ -67,7 +67,7 @@ poetry run incident-agent ingest-data \
 Pipeline execution can pull metrics from Prometheus via `query_range`:
 
 ```bash
-poetry run incident-agent run-pipeline \
+poetry run rootlens run-pipeline \
   --logs data/sample/incident/anomaly_logs.csv \
   --metrics unused.csv \
   --metrics-source prometheus \

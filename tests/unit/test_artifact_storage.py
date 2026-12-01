@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from incident_agent.core.settings import ArtifactStorageConfig
-from incident_agent.storage.backends import mirror_artifacts_to_backend
+from rootlens.core.settings import ArtifactStorageConfig
+from rootlens.storage.backends import mirror_artifacts_to_backend
 
 
 def test_mirror_artifacts_local_backend_noop(tmp_path: Path) -> None:
@@ -39,7 +39,7 @@ def test_mirror_artifacts_s3_backend_uploads_files(
         def client(_service: str, **_kwargs: object) -> _FakeS3Client:
             return _FakeS3Client()
 
-    import incident_agent.storage.backends as backends
+    import rootlens.storage.backends as backends
 
     monkeypatch.setattr(backends, "_load_boto3", lambda: _FakeBoto3Module)
     mirror_artifacts_to_backend(

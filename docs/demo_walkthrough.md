@@ -21,7 +21,7 @@ make run-demo
 Equivalent direct CLI command:
 
 ```bash
-poetry run incident-agent run-demo
+poetry run rootlens run-demo
 ```
 
 ## What it produces
@@ -64,5 +64,5 @@ This scenario is stable and designed to surface:
 6. Optionally list persisted reports by review status:
 
 ```bash
-poetry run incident-agent list-reports --artifact-dir artifacts/demo/portfolio-demo --review-status draft
+poetry run rootlens list-reports --artifact-dir artifacts/demo/portfolio-demo --review-status draft
 ```

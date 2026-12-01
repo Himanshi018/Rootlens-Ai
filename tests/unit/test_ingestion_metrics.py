@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from incident_agent.ingestion.metrics import ingest_metrics
+from rootlens.ingestion.metrics import ingest_metrics
 
 
 def test_ingest_metrics_json_with_mixed_rows(tmp_path: Path) -> None:

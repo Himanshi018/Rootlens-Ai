@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 from pydantic import ValidationError
 
-from incident_agent.schemas.final_report import FinalIncidentReport
+from rootlens.schemas.final_report import FinalIncidentReport
 
 
 def test_final_report_schema_validates_expected_payload() -> None:

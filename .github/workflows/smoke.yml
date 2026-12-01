@@ -1,4 +1,5 @@
-name: smoke
+
+name: RootLens Smoke Test
 
 on:
   workflow_dispatch:
@@ -6,20 +7,25 @@ on:
     - cron: "0 7 * * 1-5"
 
 jobs:
-  sample-pipeline:
+  rootlens-pipeline:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: DiogoRibeiro7/git-actions-collection/.github/actions/setup-poetry@v1
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Poetry
+        uses: DiogoRibeiro7/git-actions-collection/.github/actions/setup-poetry@v1
         with:
           python-version: "3.12"
           install-deps: "false"
+
       - name: Install dependencies
         run: poetry install
-      - name: Run sample end-to-end pipeline
+
+      - name: Run RootLens incident investigation
         run: |
-          poetry run incident-agent run-pipeline \
+          poetry run rootlens run-pipeline \
             --logs data/sample/incident/anomaly_logs.csv \
             --metrics data/sample/incident/anomaly_metrics.csv \
-            --artifact-root artifacts/pipeline \
+            --artifact-root artifacts/rootlens-smoke \
             --bucket-size-minutes 5

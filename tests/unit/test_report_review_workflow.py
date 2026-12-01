@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-from incident_agent.schemas.final_report import FinalIncidentReport
-from incident_agent.workflow.review import ReviewTransitionError, transition_report_review
+from rootlens.schemas.final_report import FinalIncidentReport
+from rootlens.workflow.review import ReviewTransitionError, transition_report_review
 
 
 def _report() -> FinalIncidentReport:

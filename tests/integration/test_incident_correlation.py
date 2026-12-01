@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from incident_agent.services.correlate import correlate_incidents_from_files
+from rootlens.services.correlate import correlate_incidents_from_files
 
 
 def test_correlate_incidents_from_files_returns_candidates() -> None:

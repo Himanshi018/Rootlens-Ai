@@ -6,12 +6,12 @@ from pathlib import Path
 import httpx
 import pytest
 
-from incident_agent.export.webhook import (
+from rootlens.export.webhook import (
     WebhookExportConfig,
     WebhookExportError,
     export_report_via_webhook,
 )
-from incident_agent.schemas.final_report import FinalIncidentReport
+from rootlens.schemas.final_report import FinalIncidentReport
 
 _PUBLIC_TEST_HOST = "93.184.216.34"
 
@@ -48,7 +48,7 @@ def test_webhook_export_retries_transient_and_succeeds(
         def post(self, *_args: object, **_kwargs: object) -> httpx.Response:
             return responses.pop(0)
 
-    monkeypatch.setattr("incident_agent.export.webhook.httpx.Client", _FakeClient)
+    monkeypatch.setattr("rootlens.export.webhook.httpx.Client", _FakeClient)
     record = export_report_via_webhook(
         report=_approved_report(),
         destination_url=f"https://{_PUBLIC_TEST_HOST}/webhook",
@@ -80,7 +80,7 @@ def test_webhook_export_records_permanent_failure(
         def post(self, *_args: object, **_kwargs: object) -> httpx.Response:
             return httpx.Response(status_code=400, json={"error": "bad request"})
 
-    monkeypatch.setattr("incident_agent.export.webhook.httpx.Client", _FakeClient)
+    monkeypatch.setattr("rootlens.export.webhook.httpx.Client", _FakeClient)
     audit_path = tmp_path / "audit.jsonl"
     with pytest.raises(WebhookExportError):
         export_report_via_webhook(
@@ -115,7 +115,7 @@ def test_webhook_export_blocks_redirect_response(
         def post(self, *_args: object, **_kwargs: object) -> httpx.Response:
             return httpx.Response(status_code=302, headers={"location": "http://127.0.0.1"})
 
-    monkeypatch.setattr("incident_agent.export.webhook.httpx.Client", _RedirectClient)
+    monkeypatch.setattr("rootlens.export.webhook.httpx.Client", _RedirectClient)
 
     with pytest.raises(WebhookExportError, match="redirect blocked"):
         export_report_via_webhook(

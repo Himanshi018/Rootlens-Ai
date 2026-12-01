@@ -31,7 +31,7 @@ Provide structured prior-incident records for retrieval experiments.
 Point retrieval at one or more corpus files/directories:
 
 ```bash
-poetry run incident-agent run-pipeline \
+poetry run rootlens run-pipeline \
   --logs data/sample/incident/anomaly_logs.csv \
   --metrics data/sample/incident/anomaly_metrics.csv \
   --retrieval-enabled \

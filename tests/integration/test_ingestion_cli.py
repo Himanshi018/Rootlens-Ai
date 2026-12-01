@@ -7,7 +7,7 @@ import httpx
 import pytest
 from typer.testing import CliRunner
 
-from incident_agent.cli import app
+from rootlens.cli import app
 
 _PUBLIC_TEST_HOST = "93.184.216.34"
 
@@ -462,7 +462,7 @@ def test_export_approved_webhook_command(tmp_path: Path, monkeypatch: pytest.Mon
         def post(self, *_args: object, **_kwargs: object) -> httpx.Response:
             return httpx.Response(status_code=200, json={"payload_id": "hook-1"})
 
-    monkeypatch.setattr("incident_agent.export.webhook.httpx.Client", _FakeClient)
+    monkeypatch.setattr("rootlens.export.webhook.httpx.Client", _FakeClient)
     config_path = tmp_path / "webhook.yaml"
     config_path.write_text(
         "\n".join(

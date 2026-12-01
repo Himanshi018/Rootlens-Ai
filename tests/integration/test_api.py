@@ -6,8 +6,8 @@ import httpx
 import pytest
 from fastapi.testclient import TestClient
 
-from incident_agent.api.main import app
-from incident_agent.api.store import AnalysisJobStore
+from rootlens.api.main import app
+from rootlens.api.store import AnalysisJobStore
 
 _PUBLIC_TEST_HOST = "93.184.216.34"
 
@@ -78,7 +78,7 @@ def test_analyze_pipeline_rejects_disallowed_paths() -> None:
     ("logs_path", "artifact_root", "rejected_access"),
     [
         ("/etc/passwd", "artifacts/pipeline", "Read"),
-        ("data/sample/incident/anomaly_logs.csv", "/etc/incident-agent-artifacts", "Write"),
+        ("data/sample/incident/anomaly_logs.csv", "/etc/rootlens-artifacts", "Write"),
     ],
 )
 def test_request_config_cannot_expand_server_path_policy(
@@ -301,7 +301,7 @@ def test_export_approved_report_to_webhook(tmp_path: Path, monkeypatch: pytest.M
         def post(self, *_args: object, **_kwargs: object) -> httpx.Response:
             return httpx.Response(status_code=200, json={"payload_id": "ticket-42"})
 
-    monkeypatch.setattr("incident_agent.export.webhook.httpx.Client", _FakeClient)
+    monkeypatch.setattr("rootlens.export.webhook.httpx.Client", _FakeClient)
     config_path = tmp_path / "webhook.yaml"
     config_path.write_text(
         "\n".join(

@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from incident_agent.services.pipeline import run_pipeline_from_files
+from rootlens.services.pipeline import run_pipeline_from_files
 
 
 def test_run_pipeline_from_files_persists_artifacts(
@@ -227,7 +227,7 @@ def test_run_pipeline_from_prometheus_metrics_source(
 ) -> None:
     from datetime import UTC, datetime
 
-    from incident_agent.schemas.events import MetricPoint
+    from rootlens.schemas.events import MetricPoint
 
     def _fake_fetch(**_kwargs: object) -> list[MetricPoint]:
         return [
@@ -245,7 +245,7 @@ def test_run_pipeline_from_prometheus_metrics_source(
             ),
         ]
 
-    monkeypatch.setattr("incident_agent.services.pipeline.fetch_prometheus_metrics", _fake_fetch)
+    monkeypatch.setattr("rootlens.services.pipeline.fetch_prometheus_metrics", _fake_fetch)
     config_path = _write_config(
         tmp_path,
         overrides={

@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
-from incident_agent.correlation.engine import CorrelationConfig, correlate_anomalies
-from incident_agent.correlation.graph import ServiceDependencyGraph, ServiceRelations
-from incident_agent.schemas.anomaly import AnomalyCandidate, AnomalyType
+from rootlens.correlation.engine import CorrelationConfig, correlate_anomalies
+from rootlens.correlation.graph import ServiceDependencyGraph, ServiceRelations
+from rootlens.schemas.anomaly import AnomalyCandidate, AnomalyType
 
 
 def _anomaly(

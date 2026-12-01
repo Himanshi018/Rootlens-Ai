@@ -39,7 +39,7 @@ Synthetic scenarios provide reproducible logs, metrics, and planted metadata for
 ## CLI
 
 ```bash
-poetry run incident-agent generate-scenario \
+poetry run rootlens generate-scenario \
   --scenario-id demo-latency \
   --scenario-type latency_degradation \
   --root-cause-service checkout-service

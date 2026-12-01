@@ -15,37 +15,37 @@ docs:
 api:
   - changed-files:
       - any-glob-to-any-file:
-          - "src/incident_agent/api/**"
+          - "src/rootlens/api/**"
 
 cli:
   - changed-files:
       - any-glob-to-any-file:
-          - "src/incident_agent/cli.py"
+          - "src/rootlens/cli.py"
 
 ingestion:
   - changed-files:
       - any-glob-to-any-file:
-          - "src/incident_agent/ingest/**"
-          - "src/incident_agent/ingestion/**"
+          - "src/rootlens/ingest/**"
+          - "src/rootlens/ingestion/**"
           - "data/sample/**"
 
 analysis:
   - changed-files:
       - any-glob-to-any-file:
-          - "src/incident_agent/analysis/**"
-          - "src/incident_agent/normalization/**"
-          - "src/incident_agent/anomaly_detection/**"
-          - "src/incident_agent/correlation/**"
-          - "src/incident_agent/rca/**"
-          - "src/incident_agent/services/**"
+          - "src/rootlens/analysis/**"
+          - "src/rootlens/normalization/**"
+          - "src/rootlens/anomaly_detection/**"
+          - "src/rootlens/correlation/**"
+          - "src/rootlens/rca/**"
+          - "src/rootlens/services/**"
 
 llm:
   - changed-files:
       - any-glob-to-any-file:
-          - "src/incident_agent/llm/**"
-          - "src/incident_agent/prompts/**"
-          - "src/incident_agent/schemas/llm.py"
-          - "src/incident_agent/schemas/final_report.py"
+          - "src/rootlens/llm/**"
+          - "src/rootlens/prompts/**"
+          - "src/rootlens/schemas/llm.py"
+          - "src/rootlens/schemas/final_report.py"
 
 tests:
   - changed-files:

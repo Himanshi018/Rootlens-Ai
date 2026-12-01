@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    image: ai-incident-analysis-agent:local
+    image: rootlens-ai:local
     ports:
       - "${API_PORT:-8000}:8000"
     env_file:

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from incident_agent.services.detect import detect_anomalies_from_files
+from rootlens.services.detect import detect_anomalies_from_files
 
 
 def test_detect_anomalies_from_sample_scenario_covers_all_types() -> None:

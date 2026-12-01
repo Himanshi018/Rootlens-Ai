@@ -2,8 +2,8 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from incident_agent.analysis.correlator import correlate_incidents
-from incident_agent.schemas.events import LogEvent, MetricPoint
+from rootlens.analysis.correlator import correlate_incidents
+from rootlens.schemas.events import LogEvent, MetricPoint
 
 
 def test_correlate_incidents_groups_error_logs_by_service() -> None:

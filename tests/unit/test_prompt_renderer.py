@@ -3,10 +3,10 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
-from incident_agent.knowledge.retrieval import RetrievedSnippet
-from incident_agent.prompts.renderer import PromptRenderContext, render_all_prompts, render_prompt
-from incident_agent.schemas.anomaly import AnomalyCandidate
-from incident_agent.schemas.rca import EvidenceBundle, IncidentSummaryFeatures, RootCauseHypothesis
+from rootlens.knowledge.retrieval import RetrievedSnippet
+from rootlens.prompts.renderer import PromptRenderContext, render_all_prompts, render_prompt
+from rootlens.schemas.anomaly import AnomalyCandidate
+from rootlens.schemas.rca import EvidenceBundle, IncidentSummaryFeatures, RootCauseHypothesis
 
 
 def _context() -> PromptRenderContext:

@@ -14,7 +14,7 @@ Use this checklist before publishing a public release or major portfolio update.
 
 - `poetry build`
 - verify the CLI entrypoint works from a clean environment
-- verify `incident-agent run-demo` works from a clean clone after `poetry install`
+- verify `rootlens run-demo` works from a clean clone after `poetry install`
 
 ## Documentation
 

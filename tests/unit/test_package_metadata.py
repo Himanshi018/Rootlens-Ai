@@ -5,7 +5,7 @@ import tomllib
 from pathlib import Path
 from typing import Any, cast
 
-from incident_agent import __version__
+from rootlens import __version__
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
@@ -24,13 +24,13 @@ def test_package_version_is_exposed() -> None:
 def test_package_metadata_matches_project_configuration() -> None:
     metadata = project_metadata()
 
-    assert metadata["name"] == "ai-incident-analysis-agent"
+    assert metadata["name"] == "rootlens-ai"
     assert metadata["version"] == __version__
     assert metadata["license"] == "MIT"
     assert "incident-response" in cast(list[str], metadata["keywords"])
     pyproject = tomllib.loads((REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8"))
     urls = cast(dict[str, str], cast(dict[str, Any], pyproject["project"])["urls"])
-    assert urls["Repository"] == "https://github.com/DiogoRibeiro7/ai-incident-analysis-agent"
+    assert urls["Repository"] == "https://github.com/Himanshi018/RootLens-AI"
 
 
 def test_citation_metadata_tracks_release_version() -> None:

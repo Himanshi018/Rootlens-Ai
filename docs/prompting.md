@@ -7,7 +7,7 @@ Render modular, grounded prompts from structured RCA artifacts instead of free-f
 ## Templates
 
 Template definitions:
-- `src/incident_agent/prompts/templates.py`
+- `src/rootlens/prompts/templates.py`
 
 Templates included:
 - incident summary
@@ -19,7 +19,7 @@ Templates included:
 ## Rendering layer
 
 Renderer:
-- `src/incident_agent/prompts/renderer.py`
+- `src/rootlens/prompts/renderer.py`
 
 Key API:
 - `PromptRenderContext`
@@ -56,7 +56,7 @@ All templates explicitly enforce:
 ## Output schema
 
 Canonical final report schema:
-- `src/incident_agent/schemas/final_report.py`
+- `src/rootlens/schemas/final_report.py`
 - `FinalIncidentReport`
 
 This schema is used to validate report structure independently from provider behavior.

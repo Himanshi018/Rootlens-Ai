@@ -2,13 +2,13 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
-from incident_agent.core.settings import GroundingConfig
-from incident_agent.grounding.validate import build_claim_citations, validate_report_grounding
-from incident_agent.knowledge.retrieval import RetrievedSnippet
-from incident_agent.schemas.anomaly import AnomalyCandidate, AnomalyType
-from incident_agent.schemas.final_report import FinalIncidentReport
-from incident_agent.schemas.grounding import ClaimType, ClaimValidationStatus
-from incident_agent.schemas.rca import EvidenceBundle, RootCauseHypothesis
+from rootlens.core.settings import GroundingConfig
+from rootlens.grounding.validate import build_claim_citations, validate_report_grounding
+from rootlens.knowledge.retrieval import RetrievedSnippet
+from rootlens.schemas.anomaly import AnomalyCandidate, AnomalyType
+from rootlens.schemas.final_report import FinalIncidentReport
+from rootlens.schemas.grounding import ClaimType, ClaimValidationStatus
+from rootlens.schemas.rca import EvidenceBundle, RootCauseHypothesis
 
 
 def _anomaly(

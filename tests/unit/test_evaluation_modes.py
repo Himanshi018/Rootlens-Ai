@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from incident_agent.schemas.eval import EvaluationMode, evaluation_modes
+from rootlens.schemas.eval import EvaluationMode, evaluation_modes
 
 
 def test_default_evaluation_modes_are_canonical_and_ordered() -> None:

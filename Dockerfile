@@ -27,4 +27,4 @@ COPY eval ./eval
 
 EXPOSE 8000
 
-CMD ["uvicorn", "incident_agent.api.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["uvicorn", "rootlens.api.main:app", "--host", "0.0.0.0", "--port", "8000"]

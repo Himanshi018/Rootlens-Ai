@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from incident_agent.core.settings import KnowledgeConfig, SecurityConfig
-from incident_agent.knowledge.retrieval import retrieve_context
-from incident_agent.schemas.anomaly import AnomalyCandidate
-from incident_agent.schemas.rca import EvidenceBundle, IncidentSummaryFeatures, RootCauseHypothesis
+from rootlens.core.settings import KnowledgeConfig, SecurityConfig
+from rootlens.knowledge.retrieval import retrieve_context
+from rootlens.schemas.anomaly import AnomalyCandidate
+from rootlens.schemas.rca import EvidenceBundle, IncidentSummaryFeatures, RootCauseHypothesis
 
 
 def _build_rca_context() -> tuple[EvidenceBundle, IncidentSummaryFeatures, RootCauseHypothesis]:

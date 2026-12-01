@@ -6,7 +6,7 @@ Detect first-pass anomaly candidates from normalized timeline windows using dete
 
 ## Module layout
 
-Main package: `src/incident_agent/anomaly_detection/`
+Main package: `src/rootlens/anomaly_detection/`
 
 - `common.py`: rolling baseline, MAD, z-score logic
 - `error_rate.py`
@@ -37,7 +37,7 @@ Detection runs:
 
 ## Output schema
 
-`src/incident_agent/schemas/anomaly.py` defines:
+`src/rootlens/schemas/anomaly.py` defines:
 - `AnomalyCandidate`
 - `AnomalyDetectionResult`
 
@@ -72,7 +72,7 @@ Each detector config supports:
 ## CLI
 
 ```bash
-poetry run incident-agent detect-anomalies \
+poetry run rootlens detect-anomalies \
   --logs data/sample/incident/anomaly_logs.csv \
   --metrics data/sample/incident/anomaly_metrics.csv \
   --bucket-size-minutes 5

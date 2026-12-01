@@ -1,5 +1,5 @@
 [project]
-name = "ai-incident-analysis-agent"
+name = "rootlens-ai"
 version = "0.2.4"
 description = "AI agent scaffold for incident analysis over logs and metrics."
 readme = "README.md"
@@ -40,17 +40,17 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/DiogoRibeiro7/ai-incident-analysis-agent"
-Repository = "https://github.com/DiogoRibeiro7/ai-incident-analysis-agent"
-Documentation = "https://github.com/DiogoRibeiro7/ai-incident-analysis-agent#readme"
-Issues = "https://github.com/DiogoRibeiro7/ai-incident-analysis-agent/issues"
-Changelog = "https://github.com/DiogoRibeiro7/ai-incident-analysis-agent/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/Himanshi018/RootLens-AI"
+Repository = "https://github.com/Himanshi018/RootLens-AI"
+Documentation = "https://github.com/Himanshi018/RootLens-AI#readme"
+Issues = "https://github.com/Himanshi018/RootLens-AI/issues"
+Changelog = "https://github.com/Himanshi018/RootLens-AI/blob/main/CHANGELOG.md"
 
 [project.scripts]
-incident-agent = "incident_agent.cli:app"
+rootlens = "rootlens.cli:app"
 
 [tool.poetry]
-packages = [{ include = "incident_agent", from = "src" }]
+packages = [{ include = "rootlens", from = "src" }]
 
 [tool.poetry.group.dev.dependencies]
 pytest = ">=8.4.1,<10.0.0"
@@ -80,18 +80,18 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
-addopts = "--cov=src/incident_agent --cov-report=term-missing --cov-report=xml --cov-fail-under=85 -q"
+addopts = "--cov=src/rootlens --cov-report=term-missing --cov-report=xml --cov-fail-under=85 -q"
 testpaths = ["tests"]
 
 [tool.coverage.run]
 branch = true
-source = ["src/incident_agent"]
+source = ["src/rootlens"]
 
 [tool.coverage.report]
 skip_empty = true
 show_missing = true
 fail_under = 85
-omit = ["src/incident_agent/__init__.py"]
+omit = ["src/rootlens/__init__.py"]
 
 [build-system]
 requires = ["poetry-core>=1.9.0"]

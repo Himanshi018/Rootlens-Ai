@@ -7,10 +7,10 @@ from pathlib import Path
 import pytest
 from dataexcept import DataLoadingError, FileWriteError
 
-from incident_agent.core.settings import load_settings_from_yaml
-from incident_agent.ingestion.logs import ingest_logs
-from incident_agent.ingestion.metrics import ingest_metrics
-from incident_agent.utils.file_io import read_json, write_text
+from rootlens.core.settings import load_settings_from_yaml
+from rootlens.ingestion.logs import ingest_logs
+from rootlens.ingestion.metrics import ingest_metrics
+from rootlens.utils.file_io import read_json, write_text
 
 
 @pytest.mark.parametrize("filename", ["missing.csv", "missing.jsonl"])

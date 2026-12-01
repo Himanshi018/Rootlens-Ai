@@ -6,7 +6,7 @@ The normalization layer aligns logs and metrics on a shared UTC timeline so down
 
 ## Implementation
 
-Main module: `src/incident_agent/normalization/timeline.py`
+Main module: `src/rootlens/normalization/timeline.py`
 
 It provides:
 - `load_normalization_config(...)`: loads bucketing and signal config from YAML.
@@ -35,7 +35,7 @@ metrics use configured missing semantics:
 
 ## Unified timeline representation
 
-Schema file: `src/incident_agent/schemas/timeline.py`
+Schema file: `src/rootlens/schemas/timeline.py`
 
 - `TimelineEvent`: normalized event with `bucket_start`, `source`, and signal family.
 - `TimelineBucketFeatures`: aggregated metrics for each bucket.
@@ -64,7 +64,7 @@ For each bucket, the pipeline computes:
 ## CLI usage
 
 ```bash
-poetry run incident-agent normalize-timeline \
+poetry run rootlens normalize-timeline \
   --logs data/sample/incident/logs.csv \
   --metrics data/sample/incident/metrics.json \
   --bucket-size-minutes 5

@@ -6,12 +6,12 @@ from pathlib import Path
 import httpx
 import pytest
 
-from incident_agent.llm.base import LLMProviderError, LLMRateLimitError, LLMResponseFormatError
-from incident_agent.llm.cache import CachedLLMProvider
-from incident_agent.llm.factory import LLMConfig, create_provider
-from incident_agent.llm.mock import MockLLMProvider
-from incident_agent.llm.openai_provider import OpenAIProvider
-from incident_agent.schemas.llm import (
+from rootlens.llm.base import LLMProviderError, LLMRateLimitError, LLMResponseFormatError
+from rootlens.llm.cache import CachedLLMProvider
+from rootlens.llm.factory import LLMConfig, create_provider
+from rootlens.llm.mock import MockLLMProvider
+from rootlens.llm.openai_provider import OpenAIProvider
+from rootlens.schemas.llm import (
     LLMCompletionRequest,
     LLMCompletionResponse,
     LLMStructuredReportRequest,
@@ -114,7 +114,7 @@ def test_openai_provider_retries_rate_limit_then_succeeds(
         def post(self, *_args: object, **_kwargs: object) -> httpx.Response:
             return responses.pop(0)
 
-    monkeypatch.setattr("incident_agent.llm.openai_provider.httpx.Client", FakeClient)
+    monkeypatch.setattr("rootlens.llm.openai_provider.httpx.Client", FakeClient)
     provider = OpenAIProvider(max_retries=2, retry_backoff_seconds=0.0)
     caplog.set_level(logging.INFO)
     report = provider.generate_incident_report("prompt", model="gpt-4.1-mini")
@@ -146,7 +146,7 @@ def test_openai_provider_rate_limit_exhaustion_raises(
         def post(self, *_args: object, **_kwargs: object) -> httpx.Response:
             return responses.pop(0)
 
-    monkeypatch.setattr("incident_agent.llm.openai_provider.httpx.Client", FakeClient)
+    monkeypatch.setattr("rootlens.llm.openai_provider.httpx.Client", FakeClient)
     provider = OpenAIProvider(max_retries=1, retry_backoff_seconds=0.0)
     with pytest.raises(LLMRateLimitError):
         provider.complete(LLMCompletionRequest(prompt="hello", model="gpt-4.1-mini"))
@@ -176,7 +176,7 @@ def test_openai_provider_malformed_json_response_raises(
         def post(self, *_args: object, **_kwargs: object) -> httpx.Response:
             return responses.pop(0)
 
-    monkeypatch.setattr("incident_agent.llm.openai_provider.httpx.Client", FakeClient)
+    monkeypatch.setattr("rootlens.llm.openai_provider.httpx.Client", FakeClient)
     provider = OpenAIProvider(max_retries=0, retry_backoff_seconds=0.0)
     with pytest.raises(LLMResponseFormatError):
         provider.generate_structured_report(

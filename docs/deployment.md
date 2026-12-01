@@ -64,9 +64,9 @@ curl -X POST http://localhost:8000/analyze-pipeline \
 
 Release tags in GitHub (for example `v0.1.0`) trigger image publishing to GHCR:
 
-- `ghcr.io/diogoribeiro7/ai-incident-analysis-agent:v0.1.0`
-- `ghcr.io/diogoribeiro7/ai-incident-analysis-agent:0.1`
-- `ghcr.io/diogoribeiro7/ai-incident-analysis-agent:0`
-- `ghcr.io/diogoribeiro7/ai-incident-analysis-agent:sha-<commit>`
+- `ghcr.io/YOUR-USERNAME/rootlens-ai:v0.1.0`
+- `ghcr.io/YOUR-USERNAME/rootlens-ai:0.1`
+- `ghcr.io/YOUR-USERNAME/rootlens-ai:0`
+- `ghcr.io/YOUR-USERNAME/rootlens-ai:sha-<commit>`
 
 Manual publishing is also available through the `container-publish` workflow dispatch.

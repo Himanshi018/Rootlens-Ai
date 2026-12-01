@@ -2,10 +2,10 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from incident_agent.agents.incident_agent import IncidentAnalysisAgent
-from incident_agent.llm.base import BaseLLMProvider, LLMProviderError
-from incident_agent.schemas.events import LogEvent, MetricPoint
-from incident_agent.schemas.llm import (
+from rootlens.agents.rootlens import IncidentAnalysisAgent
+from rootlens.llm.base import BaseLLMProvider, LLMProviderError
+from rootlens.schemas.events import LogEvent, MetricPoint
+from rootlens.schemas.llm import (
     LLMCompletionRequest,
     LLMCompletionResponse,
     LLMStructuredReportRequest,
@@ -24,7 +24,7 @@ class FailingProvider(BaseLLMProvider):
         raise LLMProviderError("provider failed")
 
 
-def test_incident_agent_returns_fallback_report_on_provider_failure() -> None:
+def test_rootlens_returns_fallback_report_on_provider_failure() -> None:
     logs = [
         LogEvent(
             timestamp=datetime.fromisoformat("2026-03-20T10:00:00"),

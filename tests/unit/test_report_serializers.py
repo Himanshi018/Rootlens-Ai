@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import json
 
-from incident_agent.export.serializers import (
+from rootlens.export.serializers import (
     serialize_report_as_html,
     serialize_report_as_json,
     serialize_report_as_markdown,
 )
-from incident_agent.schemas.final_report import FinalIncidentReport
+from rootlens.schemas.final_report import FinalIncidentReport
 
 
 def _report() -> FinalIncidentReport:

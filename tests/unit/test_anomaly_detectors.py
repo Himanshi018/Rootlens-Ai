@@ -2,13 +2,13 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
-from incident_agent.anomaly_detection.availability import detect_service_unavailability
-from incident_agent.anomaly_detection.common import DetectorThresholds, SeriesPoint
-from incident_agent.anomaly_detection.cpu import detect_cpu_anomalies
-from incident_agent.anomaly_detection.error_rate import detect_error_rate_spikes
-from incident_agent.anomaly_detection.latency import detect_latency_spikes
-from incident_agent.anomaly_detection.memory import detect_memory_anomalies
-from incident_agent.anomaly_detection.traffic import detect_traffic_drops
+from rootlens.anomaly_detection.availability import detect_service_unavailability
+from rootlens.anomaly_detection.common import DetectorThresholds, SeriesPoint
+from rootlens.anomaly_detection.cpu import detect_cpu_anomalies
+from rootlens.anomaly_detection.error_rate import detect_error_rate_spikes
+from rootlens.anomaly_detection.latency import detect_latency_spikes
+from rootlens.anomaly_detection.memory import detect_memory_anomalies
+from rootlens.anomaly_detection.traffic import detect_traffic_drops
 
 
 def _series(values: list[float], *, service: str = "svc") -> list[SeriesPoint]:

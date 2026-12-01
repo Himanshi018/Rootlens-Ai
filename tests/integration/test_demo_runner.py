@@ -5,8 +5,8 @@ from pathlib import Path
 
 from typer.testing import CliRunner
 
-from incident_agent.cli import app
-from incident_agent.services.demo import run_demo
+from rootlens.cli import app
+from rootlens.services.demo import run_demo
 
 
 def test_run_demo_service_writes_stable_demo_artifacts(tmp_path: Path) -> None:

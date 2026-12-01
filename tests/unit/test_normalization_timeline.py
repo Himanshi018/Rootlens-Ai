@@ -3,19 +3,19 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from incident_agent.anomaly_detection.common import DetectorThresholds
-from incident_agent.anomaly_detection.engine import (
+from rootlens.anomaly_detection.common import DetectorThresholds
+from rootlens.anomaly_detection.engine import (
     AnomalyDetectionConfig,
     _build_points,
     detect_anomalies,
 )
-from incident_agent.normalization.timeline import (
+from rootlens.normalization.timeline import (
     NormalizationConfig,
     align_events_to_timeline,
     load_normalization_config,
 )
-from incident_agent.schemas.events import LogEvent, MetricPoint
-from incident_agent.schemas.timeline import MissingBucketPolicy
+from rootlens.schemas.events import LogEvent, MetricPoint
+from rootlens.schemas.timeline import MissingBucketPolicy
 
 
 def test_align_events_handles_timezone_and_bucketing() -> None:

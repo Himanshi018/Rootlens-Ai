@@ -5,8 +5,8 @@ from datetime import UTC, datetime
 import httpx
 import pytest
 
-from incident_agent.connectors.prometheus import fetch_prometheus_metrics
-from incident_agent.core.settings import PrometheusConfig
+from rootlens.connectors.prometheus import fetch_prometheus_metrics
+from rootlens.core.settings import PrometheusConfig
 
 _PUBLIC_TEST_HOST = "93.184.216.34"
 
@@ -40,7 +40,7 @@ class _FakeClient:
 
 
 def test_fetch_prometheus_metrics_parses_query_range(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr("incident_agent.connectors.prometheus.httpx.Client", _FakeClient)
+    monkeypatch.setattr("rootlens.connectors.prometheus.httpx.Client", _FakeClient)
     config = PrometheusConfig(
         enabled=True,
         base_url=f"http://{_PUBLIC_TEST_HOST}:9090",
@@ -67,7 +67,7 @@ def test_fetch_prometheus_metrics_raises_for_http_error(monkeypatch: pytest.Monk
         def get(self, *_args: object, **_kwargs: object) -> httpx.Response:
             return httpx.Response(status_code=500, json={"error": "boom"})
 
-    monkeypatch.setattr("incident_agent.connectors.prometheus.httpx.Client", _FailingClient)
+    monkeypatch.setattr("rootlens.connectors.prometheus.httpx.Client", _FailingClient)
     config = PrometheusConfig(
         enabled=True,
         base_url=f"https://{_PUBLIC_TEST_HOST}",

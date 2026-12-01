@@ -29,10 +29,10 @@ quality:
 	poetry run pytest
 
 run-api:
-	poetry run uvicorn incident_agent.api.main:app --reload
+	poetry run uvicorn rootlens.api.main:app --reload
 
 run-demo:
-	poetry run incident-agent run-demo
+	poetry run rootlens run-demo
 
 docker-up:
 	docker compose up --build

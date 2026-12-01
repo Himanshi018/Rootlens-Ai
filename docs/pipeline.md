@@ -16,22 +16,22 @@ and persists each stage output as inspectable artifacts.
 ## Orchestrator
 
 Implementation:
-- `src/incident_agent/services/pipeline.py`
+- `src/rootlens/services/pipeline.py`
 
 Result model:
-- `src/incident_agent/schemas/pipeline.py`
+- `src/rootlens/schemas/pipeline.py`
 - `PipelineRunResult`
 
 ## CLI usage
 
 ```bash
-poetry run incident-agent run-pipeline \
+poetry run rootlens run-pipeline \
   --logs data/sample/incident/anomaly_logs.csv \
   --metrics data/sample/incident/anomaly_metrics.csv \
   --artifact-root artifacts/pipeline \
   --bucket-size-minutes 5
 
-poetry run incident-agent run-pipeline \
+poetry run rootlens run-pipeline \
   --logs data/sample/incident/anomaly_logs.csv \
   --metrics data/sample/incident/anomaly_metrics.csv \
   --retrieval-enabled \
@@ -72,7 +72,7 @@ Each final report now includes:
 - `review_status`: `draft`, `reviewed`, `approved`, or `rejected`
 - `review_history`: reviewer/name/note/timestamp audit entries per transition
 - Approved reports can be exported to a webhook with delivery audit log at `exports/webhook_deliveries.jsonl`
-- Reports can be listed by status via CLI (`incident-agent list-reports --review-status approved`)
+- Reports can be listed by status via CLI (`rootlens list-reports --review-status approved`)
   and API (`GET /analysis-jobs/{job_id}/reports?review_status=approved`)
 - `claim_citations`: per-claim machine-readable evidence reference IDs for facts/inferences
 
@@ -86,10 +86,10 @@ One persisted report can be exported via CLI as:
 Example:
 
 ```bash
-poetry run incident-agent export-report \
+poetry run rootlens export-report \
   --artifact-dir artifacts/pipeline/<run_id> \
   --output-path report.html
-poetry run incident-agent mark-reviewed \
+poetry run rootlens mark-reviewed \
   --artifact-dir artifacts/pipeline/<run_id> \
   --incident-id <incident_id> \
   --reviewer <reviewer> \

@@ -6,21 +6,21 @@ Decouple report generation from a single mock implementation and support interch
 
 ## Interfaces and implementations
 
-- `src/incident_agent/llm/base.py`
+- `src/rootlens/llm/base.py`
   - `BaseLLMProvider`
   - provider error types (`LLMProviderError`, `LLMTimeoutError`, `LLMRateLimitError`, `LLMResponseFormatError`)
-- `src/incident_agent/llm/mock.py`
+- `src/rootlens/llm/mock.py`
   - `MockLLMProvider`
-- `src/incident_agent/llm/openai_provider.py`
+- `src/rootlens/llm/openai_provider.py`
   - `OpenAIProvider`
-- `src/incident_agent/llm/factory.py`
+- `src/rootlens/llm/factory.py`
   - `LLMConfig`
   - `load_llm_config(...)`
   - `create_provider(...)`
 
 ## Request/response models
 
-Defined in `src/incident_agent/schemas/llm.py`:
+Defined in `src/rootlens/schemas/llm.py`:
 - `LLMCompletionRequest` / `LLMCompletionResponse`
 - `LLMStructuredReportRequest` / `LLMStructuredReportResponse`
 - `LLMUsage` (prompt tokens, completion tokens, total tokens, latency, estimated cost)

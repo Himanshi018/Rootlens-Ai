@@ -6,11 +6,11 @@ from pathlib import Path
 import pytest
 from typer.testing import CliRunner
 
-from incident_agent.cli import app
-from incident_agent.eval.benchmarks import load_benchmark_scenarios
-from incident_agent.eval.runner import run_evaluation
-from incident_agent.schemas.eval import SyntheticScenarioGeneratorConfig
-from incident_agent.synthetic.generator import generate_benchmark_scenario
+from rootlens.cli import app
+from rootlens.eval.benchmarks import load_benchmark_scenarios
+from rootlens.eval.runner import run_evaluation
+from rootlens.schemas.eval import SyntheticScenarioGeneratorConfig
+from rootlens.synthetic.generator import generate_benchmark_scenario
 
 
 def test_generate_benchmark_scenario_writes_logs_metrics_and_metadata(tmp_path: Path) -> None:

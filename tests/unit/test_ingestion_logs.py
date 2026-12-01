@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from incident_agent.ingestion.logs import ingest_logs
+from rootlens.ingestion.logs import ingest_logs
 
 
 def test_ingest_logs_csv_with_duplicates_and_invalid_rows(tmp_path: Path) -> None:

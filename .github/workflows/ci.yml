@@ -60,11 +60,11 @@ jobs:
       - name: Install project entry point
         run: poetry install --no-interaction
       - name: Run evaluation candidate
-        run: poetry run incident-agent run-eval --benchmark-path eval/benchmarks/scenarios.json --artifact-root artifacts/eval-ci
+        run: poetry run rootlens run-eval --benchmark-path eval/benchmarks/scenarios.json --artifact-root artifacts/eval-ci
       - name: Compare candidate vs golden baseline
         run: |
           CANDIDATE_SUMMARY=$(ls -1dt artifacts/eval-ci/* | head -n1)/summary.json
-          poetry run incident-agent compare-eval \
+          poetry run rootlens compare-eval \
             --baseline-summary-path eval/golden/baseline_summary.json \
             --candidate-summary-path "$CANDIDATE_SUMMARY" \
             --output-dir artifacts/eval-ci/compare
@@ -83,4 +83,4 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Build Docker image
-        run: docker build -t ai-incident-analysis-agent:ci .
+        run: docker build -t rootlens-ai:ci .

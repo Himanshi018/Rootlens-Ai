@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="assets/project-logo.png" alt="ai-incident-analysis-agent project logo" width="160" height="160">
+  <img src="assets/project-logo.png" alt="RootLens-AI project logo" width="160" height="160">
 </p>
 
 # AI Incident Analysis Agent
 
-[![CI](https://github.com/DiogoRibeiro7/ai-incident-analysis-agent/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DiogoRibeiro7/ai-incident-analysis-agent/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/DiogoRibeiro7/ai-incident-analysis-agent/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/DiogoRibeiro7/ai-incident-analysis-agent/actions/workflows/codeql.yml)
-[![Smoke](https://github.com/DiogoRibeiro7/ai-incident-analysis-agent/actions/workflows/smoke.yml/badge.svg?branch=main)](https://github.com/DiogoRibeiro7/ai-incident-analysis-agent/actions/workflows/smoke.yml)
+[![CI](https://github.com/Himanshi018/RootLens-AI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Himanshi018/RootLens-AI/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/Himanshi018/RootLens-AI/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/Himanshi018/RootLens-AI/actions/workflows/codeql.yml)
+[![Smoke](https://github.com/Himanshi018/RootLens-AI/actions/workflows/smoke.yml/badge.svg?branch=main)](https://github.com/Himanshi018/RootLens-AI/actions/workflows/smoke.yml)
 [![Python](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
 [![Poetry](https://img.shields.io/badge/deps-poetry-informational.svg)](https://python-poetry.org/)
-[![Release](https://img.shields.io/github/v/release/DiogoRibeiro7/ai-incident-analysis-agent)](https://github.com/DiogoRibeiro7/ai-incident-analysis-agent/releases)
+[![Release](https://img.shields.io/github/v/release/Himanshi018/RootLens-AI)](https://github.com/Himanshi018/RootLens-AI/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
 An incident-analysis system for logs and metrics that demonstrates practical AI
@@ -90,7 +90,7 @@ scenario and artifact layout.
 Run the bundled sample incident through the complete pipeline:
 
 ```bash
-poetry run incident-agent run-pipeline \
+poetry run rootlens run-pipeline \
   --logs data/sample/incident/anomaly_logs.csv \
   --metrics data/sample/incident/anomaly_metrics.csv \
   --artifact-root artifacts/pipeline \
@@ -100,7 +100,7 @@ poetry run incident-agent run-pipeline \
 Enable retrieval from local runbooks and historical incidents:
 
 ```bash
-poetry run incident-agent run-pipeline \
+poetry run rootlens run-pipeline \
   --logs data/sample/incident/anomaly_logs.csv \
   --metrics data/sample/incident/anomaly_metrics.csv \
   --retrieval-enabled \
@@ -111,7 +111,7 @@ poetry run incident-agent run-pipeline \
 Use Prometheus for metrics:
 
 ```bash
-poetry run incident-agent run-pipeline \
+poetry run rootlens run-pipeline \
   --logs data/sample/incident/anomaly_logs.csv \
   --metrics unused.csv \
   --metrics-source prometheus \
@@ -155,7 +155,7 @@ and failure summaries.
 Validate input data:
 
 ```bash
-poetry run incident-agent validate-data \
+poetry run rootlens validate-data \
   --logs data/sample/incident/logs.csv \
   --metrics data/sample/incident/metrics.json
 ```
@@ -163,7 +163,7 @@ poetry run incident-agent validate-data \
 Persist normalized ingestion artifacts:
 
 ```bash
-poetry run incident-agent ingest-data \
+poetry run rootlens ingest-data \
   --logs data/sample/degraded/logs.jsonl \
   --metrics data/sample/degraded/metrics.csv \
   --output-dir artifacts/ingestion/degraded
@@ -172,47 +172,47 @@ poetry run incident-agent ingest-data \
 Run individual analysis stages:
 
 ```bash
-poetry run incident-agent normalize-timeline --logs <logs> --metrics <metrics>
-poetry run incident-agent detect-anomalies --logs <logs> --metrics <metrics>
-poetry run incident-agent correlate-incidents --logs <logs> --metrics <metrics>
-poetry run incident-agent run-rca --logs <logs> --metrics <metrics>
+poetry run rootlens normalize-timeline --logs <logs> --metrics <metrics>
+poetry run rootlens detect-anomalies --logs <logs> --metrics <metrics>
+poetry run rootlens correlate-incidents --logs <logs> --metrics <metrics>
+poetry run rootlens run-rca --logs <logs> --metrics <metrics>
 ```
 
 Inspect, review, and export reports:
 
 ```bash
-poetry run incident-agent print-config
-poetry run incident-agent list-incidents --artifact-dir <run_dir>
-poetry run incident-agent list-reports --artifact-dir <run_dir>
-poetry run incident-agent list-reports --artifact-dir <run_dir> --review-status approved
-poetry run incident-agent show-report --artifact-dir <run_dir> --index 0
-poetry run incident-agent export-report --artifact-dir <run_dir> --output-path report.json
-poetry run incident-agent export-report --artifact-dir <run_dir> --output-path report.md
-poetry run incident-agent export-report --artifact-dir <run_dir> --output-path report.html
+poetry run rootlens print-config
+poetry run rootlens list-incidents --artifact-dir <run_dir>
+poetry run rootlens list-reports --artifact-dir <run_dir>
+poetry run rootlens list-reports --artifact-dir <run_dir> --review-status approved
+poetry run rootlens show-report --artifact-dir <run_dir> --index 0
+poetry run rootlens export-report --artifact-dir <run_dir> --output-path report.json
+poetry run rootlens export-report --artifact-dir <run_dir> --output-path report.md
+poetry run rootlens export-report --artifact-dir <run_dir> --output-path report.html
 ```
 
 Manage report review state and delivery:
 
 ```bash
-poetry run incident-agent mark-reviewed --artifact-dir <run_dir> --incident-id <id> --reviewer <name> --note "triage complete"
-poetry run incident-agent approve-report --artifact-dir <run_dir> --incident-id <id> --reviewer <name> --note "approved"
-poetry run incident-agent reject-report --artifact-dir <run_dir> --incident-id <id> --reviewer <name> --note "needs rework"
-poetry run incident-agent export-approved-webhook --artifact-dir <run_dir> --incident-id <id> --destination-url https://example.test/webhook
+poetry run rootlens mark-reviewed --artifact-dir <run_dir> --incident-id <id> --reviewer <name> --note "triage complete"
+poetry run rootlens approve-report --artifact-dir <run_dir> --incident-id <id> --reviewer <name> --note "approved"
+poetry run rootlens reject-report --artifact-dir <run_dir> --incident-id <id> --reviewer <name> --note "needs rework"
+poetry run rootlens export-approved-webhook --artifact-dir <run_dir> --incident-id <id> --destination-url https://example.test/webhook
 ```
 
 Generate synthetic scenarios and run evaluations:
 
 ```bash
-poetry run incident-agent generate-scenario \
+poetry run rootlens generate-scenario \
   --scenario-id demo-latency \
   --scenario-type latency_degradation \
   --root-cause-service checkout-service
 
-poetry run incident-agent run-eval \
+poetry run rootlens run-eval \
   --benchmark-path eval/benchmarks/scenarios.json \
   --artifact-root artifacts/eval
 
-poetry run incident-agent compare-eval \
+poetry run rootlens compare-eval \
   --baseline-summary-path eval/golden/baseline_summary.json \
   --candidate-summary-path artifacts/eval/<run_id>/summary.json \
   --output-dir artifacts/eval/compare
@@ -223,7 +223,7 @@ poetry run incident-agent compare-eval \
 Run the API locally:
 
 ```bash
-poetry run uvicorn incident_agent.api.main:app --reload
+poetry run uvicorn rootlens.api.main:app --reload
 ```
 
 Core endpoints:
@@ -272,15 +272,15 @@ curl http://localhost:8000/health
 
 Tagged releases publish container images to GitHub Container Registry:
 
-- `ghcr.io/diogoribeiro7/ai-incident-analysis-agent:v<major>.<minor>.<patch>`
-- `ghcr.io/diogoribeiro7/ai-incident-analysis-agent:<major>.<minor>`
-- `ghcr.io/diogoribeiro7/ai-incident-analysis-agent:<major>`
-- `ghcr.io/diogoribeiro7/ai-incident-analysis-agent:sha-<commit>`
+- `ghcr.io/himanshi018/rootlens-ai:v<major>.<minor>.<patch>`
+- `ghcr.io/himanshi018/rootlens-ai:<major>.<minor>`
+- `ghcr.io/himanshi018/rootlens-ai:<major>`
+- `ghcr.io/himanshi018/rootlens-ai:sha-<commit>`
 
 Example:
 
 ```bash
-docker pull ghcr.io/diogoribeiro7/ai-incident-analysis-agent:v0.2.4
+docker pull ghcr.io/himanshi018/rootlens-ai:v0.2.4
 ```
 
 ## Configuration
@@ -352,7 +352,7 @@ Release and maintenance process:
 ## Repository Layout
 
 ```text
-src/incident_agent/
+src/rootlens/
   api/               FastAPI application
   anomaly_detection/ Deterministic detectors
   connectors/        External data-source adapters

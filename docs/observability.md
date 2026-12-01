@@ -52,6 +52,6 @@ API:
 ## Span Timing
 
 Lightweight execution spans are implemented with `execution_span(...)` in:
-- `src/incident_agent/utils/observability.py`
+- `src/rootlens/utils/observability.py`
 
 Each span emits start/end events and `duration_ms`. Failures emit an error event with `error_type` and `error`.

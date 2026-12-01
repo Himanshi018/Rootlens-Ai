@@ -3,8 +3,8 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 from typing import Literal
 
-from incident_agent.rca.evidence import extract_contributing_signals, rank_evidence
-from incident_agent.schemas.anomaly import AnomalyCandidate, AnomalyType
+from rootlens.rca.evidence import extract_contributing_signals, rank_evidence
+from rootlens.schemas.anomaly import AnomalyCandidate, AnomalyType
 
 
 def _anomaly(

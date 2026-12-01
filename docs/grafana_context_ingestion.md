@@ -31,7 +31,7 @@ Each annotation is transformed into a retrieval chunk preserving metadata:
 ## Usage
 
 ```bash
-poetry run incident-agent run-pipeline \
+poetry run rootlens run-pipeline \
   --logs data/sample/incident/anomaly_logs.csv \
   --metrics data/sample/incident/anomaly_metrics.csv \
   --retrieval-enabled \

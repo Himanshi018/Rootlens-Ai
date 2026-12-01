@@ -11,9 +11,9 @@ Measure incident analysis quality across benchmark scenarios and compare output 
 
 ## Components
 
-- Runner: `src/incident_agent/eval/runner.py`
-- Benchmark loader: `src/incident_agent/eval/benchmarks.py`
-- Schemas: `src/incident_agent/schemas/eval.py`
+- Runner: `src/rootlens/eval/runner.py`
+- Benchmark loader: `src/rootlens/eval/benchmarks.py`
+- Schemas: `src/rootlens/schemas/eval.py`
 - Benchmarks: `eval/benchmarks/scenarios.json`
 - Synthetic benchmarks: `eval/benchmarks/synthetic_scenarios.json`
 - Golden baseline summary: `eval/golden/baseline_summary.json`
@@ -78,7 +78,7 @@ Default output root:
 ## CLI usage
 
 ```bash
-poetry run incident-agent run-eval \
+poetry run rootlens run-eval \
   --benchmark-path eval/benchmarks/scenarios.json \
   --artifact-root artifacts/eval
 ```
@@ -86,7 +86,7 @@ poetry run incident-agent run-eval \
 Include real LLM mode:
 
 ```bash
-poetry run incident-agent run-eval \
+poetry run rootlens run-eval \
   --include-real-llm
 ```
 
@@ -97,7 +97,7 @@ poetry run incident-agent run-eval \
 Compare a candidate eval run against the checked-in baseline:
 
 ```bash
-poetry run incident-agent compare-eval \
+poetry run rootlens compare-eval \
   --baseline-summary-path eval/golden/baseline_summary.json \
   --candidate-summary-path artifacts/eval/<run_id>/summary.json \
   --output-dir artifacts/eval/compare

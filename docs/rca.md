@@ -6,7 +6,7 @@ Produce explicit, testable root-cause artifacts from correlated incidents withou
 
 ## Design
 
-RCA is split into modular components under `src/incident_agent/rca/`:
+RCA is split into modular components under `src/rootlens/rca/`:
 - `evidence.py`: evidence ranking and contributing signal extraction
 - `summarize.py`: incident feature summarization
 - `dependency.py`: dependency-aware downstream impact reasoning
@@ -17,7 +17,7 @@ This keeps reasoning independent from prompt templates, making it easy to replac
 
 ## Intermediate artifacts
 
-Defined in `src/incident_agent/schemas/rca.py`:
+Defined in `src/rootlens/schemas/rca.py`:
 - `EvidenceBundle`
 - `IncidentSummaryFeatures`
 - `RootCauseHypothesis`
@@ -49,7 +49,7 @@ input for migration compatibility. New artifacts serialize `root_cause_support`.
 ## CLI
 
 ```bash
-poetry run incident-agent run-rca \
+poetry run rootlens run-rca \
   --logs data/sample/incident/anomaly_logs.csv \
   --metrics data/sample/incident/anomaly_metrics.csv \
   --bucket-size-minutes 5

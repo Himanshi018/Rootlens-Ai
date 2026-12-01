@@ -6,10 +6,10 @@ Group anomaly candidates into coherent incident candidates and rank the most lik
 
 ## Components
 
-- `src/incident_agent/correlation/engine.py`
-- `src/incident_agent/correlation/graph.py`
-- `src/incident_agent/services/correlate.py`
-- `src/incident_agent/schemas/incident.py`
+- `src/rootlens/correlation/engine.py`
+- `src/rootlens/correlation/graph.py`
+- `src/rootlens/services/correlate.py`
+- `src/rootlens/schemas/incident.py`
 
 ## Correlation scoring
 
@@ -63,7 +63,7 @@ Dependency graph example:
 ## CLI
 
 ```bash
-poetry run incident-agent correlate-incidents \
+poetry run rootlens correlate-incidents \
   --logs data/sample/incident/anomaly_logs.csv \
   --metrics data/sample/incident/anomaly_metrics.csv \
   --bucket-size-minutes 5

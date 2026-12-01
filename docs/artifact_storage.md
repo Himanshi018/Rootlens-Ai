@@ -17,7 +17,7 @@ Set in `configs/default.yaml`:
 artifact_storage:
   backend: local
   s3_bucket: null
-  s3_prefix: incident-agent-artifacts
+  s3_prefix: rootlens-artifacts
   s3_region: null
   s3_endpoint_url: null
 ```

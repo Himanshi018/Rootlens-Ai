@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from datetime import UTC, datetime, timedelta
 
-from incident_agent.correlation.graph import ServiceDependencyGraph, ServiceRelations
-from incident_agent.rca.engine import RCAConfig, perform_rca
-from incident_agent.schemas.anomaly import AnomalyCandidate, AnomalyType
-from incident_agent.schemas.incident import CorrelatedIncidentCandidate
-from incident_agent.schemas.rca import RootCauseHypothesis
+from rootlens.correlation.graph import ServiceDependencyGraph, ServiceRelations
+from rootlens.rca.engine import RCAConfig, perform_rca
+from rootlens.schemas.anomaly import AnomalyCandidate, AnomalyType
+from rootlens.schemas.incident import CorrelatedIncidentCandidate
+from rootlens.schemas.rca import RootCauseHypothesis
 
 
 def _anomaly(

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from incident_agent.services.analyze import analyze_from_files
+from rootlens.services.analyze import analyze_from_files
 
 
 def test_analyze_from_files_returns_reports() -> None:
